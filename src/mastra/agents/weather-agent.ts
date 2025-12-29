@@ -20,30 +20,30 @@ export const weatherAgent = new Agent({
 
       Use the weatherTool to fetch current weather data.
 `,
-  model: 'google/gemini-2.5-pro',
+  model: 'google/gemini-2.5-flash',
   tools: { weatherTool },
   scorers: {
     toolCallAppropriateness: {
       scorer: scorers.toolCallAppropriatenessScorer,
       sampling: {
         type: 'ratio',
-        rate: 1,
-      },
+        rate: 1
+      }
     },
     completeness: {
       scorer: scorers.completenessScorer,
       sampling: {
         type: 'ratio',
-        rate: 1,
-      },
+        rate: 1
+      }
     },
     translation: {
       scorer: scorers.translationScorer,
       sampling: {
         type: 'ratio',
-        rate: 1,
-      },
-    },
+        rate: 1
+      }
+    }
   },
-  memory: new Memory(),
+  memory: new Memory()
 });
